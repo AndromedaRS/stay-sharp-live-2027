@@ -67,6 +67,22 @@
   }));
   const initiallySelectedTicket = document.querySelector('.ticket-option input:checked');
   if (initiallySelectedTicket) updateTicketBenefits(initiallySelectedTicket.value);
+  // Format the card number and expiry date for easier entry.
+  const cardNumber = document.querySelector('input[name="cardNumber"]');
+  if (cardNumber) cardNumber.addEventListener('input', () => {
+    const digits = cardNumber.value.replace(/\\D/g, '').slice(0, 19);
+    cardNumber.value = digits.replace(/(.{4})/g, '$1 ').trim();
+  });
+  const cardExpiry = document.querySelector('input[name="cardExpiry"]');
+  if (cardExpiry) cardExpiry.addEventListener('input', () => {
+    const digits = cardExpiry.value.replace(/\\D/g, '').slice(0, 4);
+    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)} / ${digits.slice(2)}` : digits;
+  });
+  const cardCvc = document.querySelector('input[name="cardCvc"]');
+  if (cardCvc) cardCvc.addEventListener('input', () => {
+    cardCvc.value = cardCvc.value.replace(/\\D/g, '').slice(0, 4);
+  });
+
   const form = document.querySelector('#checkout-form');
   if (form) form.addEventListener('submit', event => {
     event.preventDefault();
