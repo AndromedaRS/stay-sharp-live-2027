@@ -14,9 +14,59 @@
   const companyToggle = document.querySelector('#business-toggle');
   const companyFields = document.querySelector('.company-fields');
   if (companyToggle && companyFields) companyToggle.addEventListener('change', () => { companyFields.hidden = !companyToggle.checked; });
+  const ticketBenefits = {
+    standarta: {
+      title: 'Ko saņem ar Standarta biļeti',
+      items: [
+        'Stay Sharp LIVE biļete',
+        'SSL Playbook izdrukāts',
+        'Plāns, kā iegūt vairāk klientu',
+        'Pauzes un networking grafikā',
+        'Kafija, ūdens un uzkodas visu dienu'
+      ]
+    },
+    vip: {
+      title: 'Ko saņem ar VIP biļeti',
+      items: [
+        'Viss no Standarta biļetes',
+        'Priekšējās rindas ar galdu',
+        'VIP networking laiks',
+        'Prioritārs Q&A ar spīkeriem',
+        'Īpaša ierašanās dāvana'
+      ]
+    },
+    sharp: {
+      title: 'Ko saņem ar SHARP biļeti',
+      items: [
+        'Viss no VIP biļetes',
+        'Seksīga piedāvājuma izveide ar VILKM metodi',
+        '10 profesionāli Meta reklāmas kreatīvi Tavam biznesam',
+        'Reklāmu teksti vai video skripti · 10 virsraksti, 2 pamatteksti',
+        'Pilna kampaņu vadība 30 dienas · Meta, Google vai LinkedIn',
+        '1:1 zvans ar Niku pēc pasākuma'
+      ]
+    }
+  };
+
+  const benefitsTitle = document.querySelector('#ticket-benefits-title');
+  const benefitsList = document.querySelector('#ticket-benefits-list');
+  const updateTicketBenefits = selected => {
+    const details = ticketBenefits[selected];
+    if (!details || !benefitsTitle || !benefitsList) return;
+    benefitsTitle.textContent = details.title;
+    benefitsList.replaceChildren(...details.items.map(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      return li;
+    }));
+  };
+
   document.querySelectorAll('.ticket-option input').forEach(input => input.addEventListener('change', () => {
     document.querySelectorAll('.ticket-option').forEach(card => card.classList.toggle('selected', card.querySelector('input').checked));
+    if (input.checked) updateTicketBenefits(input.value);
   }));
+  const initiallySelectedTicket = document.querySelector('.ticket-option input:checked');
+  if (initiallySelectedTicket) updateTicketBenefits(initiallySelectedTicket.value);
   const form = document.querySelector('#checkout-form');
   if (form) form.addEventListener('submit', event => {
     event.preventDefault();
