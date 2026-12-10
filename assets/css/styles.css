@@ -136,3 +136,60 @@ html{scroll-padding-top:130px}
   .host-photo-checkout { height:190px; }
   .trust-row span { font-size:11px; }
 }
+
+
+/* Checkout refinements: circular speaker portrait and more readable details */
+.host-mini .host-photo-checkout {
+  display: block;
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 32%;
+  border: 2px solid var(--line);
+  margin: 8px 0 12px;
+  background: var(--surface);
+}
+
+.mini-benefits p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+
+.mini-benefits p b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mini-benefits p small {
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+.order-panel fieldset:nth-of-type(2) > legend,
+.order-panel fieldset:nth-of-type(3) > legend {
+  font-size: 14px;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 700px) {
+  .host-mini .host-photo-checkout {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+  }
+  .mini-benefits p,
+  .mini-benefits p b {
+    font-size: 13px;
+  }
+  .mini-benefits p small {
+    font-size: 12px;
+  }
+  .order-panel fieldset:nth-of-type(2) > legend,
+  .order-panel fieldset:nth-of-type(3) > legend {
+    font-size: 13px;
+  }
+}
