@@ -242,3 +242,98 @@ html{scroll-padding-top:130px}
   margin-left: auto;
   white-space: nowrap;
 }
+
+
+/* Checkout payment notes: VAT centered above, contact links emphasized below */
+.checkout-page .vat-note {
+  margin: 10px 0 4px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.checkout-page .contact-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.checkout-page .contact-note a {
+  color: var(--coffee);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+
+.checkout-page .contact-note a:hover {
+  color: var(--gold);
+}
+
+
+/* Latvian card payment form */
+.checkout-page .payment-fields {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.checkout-page .payment-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--coffee);
+  font-size: 11px;
+  font-weight: 600;
+}
+.checkout-page .payment-field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f6f2eb;
+  color: var(--coffee);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+.checkout-page .payment-field input::placeholder {
+  color: #9a8d7c;
+  opacity: 1;
+}
+.checkout-page .payment-field input:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+}
+.checkout-page .payment-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.checkout-page .save-payment {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.checkout-page .save-payment input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--coffee);
+}
+@media (max-width: 480px) {
+  .checkout-page .payment-field-row {
+    gap: 8px;
+  }
+}
