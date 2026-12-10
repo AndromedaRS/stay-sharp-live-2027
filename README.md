@@ -48,3 +48,5 @@ npx serve .
 ## Satura piezīme
 
 Pievienotajos attēlos redzams checkout, bet pievienotajā teksta failā bija tikai publiskās vietnes URL. Publiskās vietnes pārbaudītā versija bija par 2026. gada pasākumu un ar citu datumu/cenām. Tāpēc 2027. gada datums, laiks, norises vieta, cenas un struktūra ņemti no uzdevuma apraksta; dažas 2027. gada sadaļu frāzes un FAQ atbildes ir prototipa redakcionāls saturs, nevis apstiprināts oriģinālais teksts. Pirms publicēšanas tās jāsalīdzina ar 2027. gada gala tekstiem.
+
+Deployment update — Stay Sharp Live 2027
