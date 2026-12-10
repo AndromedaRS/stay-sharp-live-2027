@@ -23,4 +23,27 @@
     const note = document.querySelector('#demo-note');
     if (note) note.textContent = 'Šis ir demonstrācijas makets. Maksājums nav veikts un dati nav nosūtīti.';
   });
+
+  // Reveal the countdown after the visitor scrolls beyond the opening view.
+  const countdown = document.querySelector('.countdown-strip');
+  if (countdown) {
+    const revealCountdown = () => countdown.classList.toggle('is-visible', window.scrollY > 150);
+    window.addEventListener('scroll', revealCountdown, { passive: true });
+    revealCountdown();
+    const eventStart = new Date('2027-03-27T12:00:00+02:00').getTime();
+    const updateCountdown = () => {
+      let remaining = Math.max(0, eventStart - Date.now());
+      const units = { days: 86400000, hours: 3600000, minutes: 60000, seconds: 1000 };
+      Object.entries(units).forEach(([unit, size]) => {
+        const node = countdown.querySelector(`[data-count="${unit}"]`);
+        if (!node) return;
+        const value = Math.floor(remaining / size);
+        node.textContent = unit === 'days' ? value : String(value).padStart(2, '0');
+        remaining %= size;
+      });
+      if (Date.now() >= eventStart) countdown.querySelector('.countdown-label').textContent = 'STAY SHARP LIVE 2027 · PASĀKUMS IR SĀCIES';
+    };
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
 })();
